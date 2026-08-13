@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)file:///C:/Users/muruk/New%20folder/plant%20disease%20detection.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef8ee;
+            color: #234d20;
+        }
+
+        header {
+            background: #176b35;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #cccccc;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #176b35;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .upload-box {
+            border: 2px dashed #42a85f;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            margin-top: 20px;
+        }
+
+        button {
+            background: #176b35;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d4d24;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #e2f7e5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: #176b35;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #123d20;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .preview {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .preview img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Plant Disease Detection</h1>
+    </header>
+
+    <div class="container">
+        <h2>Detect Plant Disease</h2>
+
+        <p>
+            Upload an image of a plant leaf to detect possible plant diseases.
+        </p>
+
+        <form id="uploadForm">
+            <div class="upload-box">
+                <h3>📷 Upload Plant Leaf Image</h3>
+                <input type="file" id="image" name="image" accept="image/*" required="">
+            </div>
+
+            <button type="submit">Detect Disease</button>
+        </form>
+
+        <div id="previewBox" class="preview">
+            <img id="previewImage" alt="Selected plant image">
+        </div>
+
+        <div id="resultBox" class="result">
+            <h3>Detection Result</h3>
+            <p><strong id="predictionText">Healthy Plant</strong></p>
+            <p id="messageText">
+                Image uploaded successfully. The AI model will be connected here for actual disease detection.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p style="color:white;">Plant Disease Detection Project © 2026</p>
+    </footer>
+
+    <script>
+        const uploadForm = document.getElementById("uploadForm");
+        const imageInput = document.getElementById("image");
+        const previewBox = document.getElementById("previewBox");
+        const previewImage = document.getElementById("previewImage");
+        const resultBox = document.getElementById("resultBox");
+        const predictionText = document.getElementById("predictionText");
+        const messageText = document.getElementById("messageText");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    previewImage.src = event.target.result;
+                    previewBox.style.display = "block";
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        uploadForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const file = imageInput.files[0];
+
+            if (!file) {
+                predictionText.textContent = "Error";
+                messageText.textContent = "Please select an image.";
+                resultBox.classList.add("show");
+                return;
+            }
+
+            predictionText.textContent = "Healthy Plant";
+            messageText.textContent =
+                "Image uploaded successfully. The AI model will be connected here for actual disease detection.";
+
+            resultBox.classList.add("show");
+        });
+    </script>
+
+</body></html>
